@@ -7,7 +7,6 @@ from datetime import datetime, timedelta
 import sys
 sys.path.insert(0, '.')
 
-
 from scripts.database import SessionLocal
 from scripts.models import Ciudad, RegistroClima, MetricasETL
 

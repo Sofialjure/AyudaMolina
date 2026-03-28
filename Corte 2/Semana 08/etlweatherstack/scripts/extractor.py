@@ -6,6 +6,7 @@ import pandas as pd
 from datetime import datetime
 from dotenv import load_dotenv
 import logging
+import time
 
 # Cargar variables de entorno
 load_dotenv()
@@ -25,35 +26,44 @@ class WeatherstackExtractor:
     def __init__(self):
         self.api_key = os.getenv('API_KEY')
         self.base_url = os.getenv('WEATHERSTACK_BASE_URL')
-        self.ciudades = os.getenv('CIUDADES').split(',')
-        
+        self.ciudades = os.getenv('CIUDADES').split(';')  # 🔥 CAMBIO AQUÍ
+        self.delay = int(os.getenv('DELAY', 1))
+        self.max_attempts = int(os.getenv('MAX_ATTEMPTS', 0))
+
         if not self.api_key:
             raise ValueError("API_KEY no configurada en .env")
     
     def extraer_clima(self, ciudad):
         """Extrae datos de clima para una ciudad específica"""
-        try:
-            url = f"{self.base_url}/current"
-            params = {
-                'access_key': self.api_key,
-                'query': ciudad.strip()
-            }
-            
-            response = requests.get(url, params=params, timeout=10)
-            response.raise_for_status()
-            
-            data = response.json()
-            
-            if 'error' in data:
-                logger.error(f"❌ Error en API para {ciudad}: {data['error']['info']}")
-                return None
-            
-            logger.info(f"✅ Datos extraídos para {ciudad}")
-            return data
-            
-        except Exception as e:
-            logger.error(f"❌ Error extrayendo datos para {ciudad}: {str(e)}")
-            return None
+        url = f"{self.base_url}/current"
+        params = {
+            'access_key': self.api_key,
+            'query': ciudad.strip()
+        }
+
+        attempt = 0
+        while True:
+            attempt += 1
+            try:
+                response = requests.get(url, params=params, timeout=10)
+                response.raise_for_status()
+                data = response.json()
+
+                if 'error' in data:
+                    raise RuntimeError(data['error']['info'])
+
+                logger.info(f"✅ Datos extraídos para [{ciudad}] (intento {attempt})")
+                return data
+
+            except Exception as exc:
+                logger.error(f"❌ Error en API para [{ciudad}] (intento {attempt}): {exc}")
+
+                if self.max_attempts and attempt >= self.max_attempts:
+                    logger.warning(f"🛑 Alcanzado límite de {self.max_attempts} intentos para [{ciudad}]")
+                    return None
+
+                logger.info(f"⏳ Reintentando [{ciudad}] en {self.delay} segundos…")
+                time.sleep(self.delay)
     
     def procesar_respuesta(self, response_data):
         """Procesa la respuesta JSON a formato estructurado"""
@@ -85,6 +95,14 @@ class WeatherstackExtractor:
         logger.info(f"Iniciando extracción para {len(self.ciudades)} ciudades...")
         
         for ciudad in self.ciudades:
+            ciudad = ciudad.strip()
+
+            if not ciudad:
+                continue
+
+            logger.info(f"⏳ Esperando {self.delay} segundos antes de la petición...")
+            time.sleep(self.delay)
+
             response = self.extraer_clima(ciudad)
             if response:
                 datos_procesados = self.procesar_respuesta(response)
@@ -97,6 +115,9 @@ if __name__ == "__main__":
     try:
         extractor = WeatherstackExtractor()
         datos = extractor.ejecutar_extraccion()
+        
+        # Crear carpeta si no existe
+        os.makedirs('data', exist_ok=True)
         
         # Guardar como JSON
         with open('data/clima_raw.json', 'w') as f:

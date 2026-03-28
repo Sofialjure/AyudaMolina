@@ -1,53 +1,74 @@
-#!/usr/bin/env python3
+import logging
 import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
 
-# Cargar datos
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
 df = pd.read_csv('data/clima.csv')
 
-# Crear figura con múltiples gráficas
 fig, axes = plt.subplots(2, 2, figsize=(15, 10))
-fig.suptitle('Análisis de Clima por Ciudades', fontsize=16, fontweight='bold')
+fig.suptitle('Análisis Descriptivo del Clima', fontsize=16)
 
-# Gráfica 1: Temperaturas
-ax1 = axes[0, 0]
-ax1.bar(df['ciudad'], df['temperatura'], color='#ff6b6b')
-ax1.set_title('Temperatura Actual (°C)')
-ax1.set_ylabel('Temperatura (°C)')
-ax1.tick_params(axis='x', rotation=45)
-ax1.grid(axis='y', alpha=0.3)
+# 1. Histograma de temperaturas
+axes[0, 0].hist(df['temperatura'], bins=5)
+axes[0, 0].set_title('Distribución de Temperatura')
+axes[0, 0].set_xlabel('Temperatura')
+axes[0, 0].set_ylabel('Frecuencia')
 
-# Gráfica 2: Humedad
-ax2 = axes[0, 1]
-ax2.bar(df['ciudad'], df['humedad'], color='#4ecdc4')
-ax2.set_title('Humedad Relativa (%)')
-ax2.set_ylabel('Humedad (%)')
-ax2.tick_params(axis='x', rotation=45)
-ax2.grid(axis='y', alpha=0.3)
+# 2. Boxplot de humedad
+axes[0, 1].boxplot(df['humedad'])
+axes[0, 1].set_title('Distribución de Humedad')
 
-# Gráfica 3: Velocidad del Viento
-ax3 = axes[1, 0]
-ax3.scatter(df['ciudad'], df['velocidad_viento'], s=200, color='#95e1d3')
-ax3.set_title('Velocidad del Viento (km/h)')
-ax3.set_ylabel('Velocidad (km/h)')
-ax3.tick_params(axis='x', rotation=45)
-ax3.grid(alpha=0.3)
+# 3. Scatter Temperatura vs Humedad
+axes[1, 0].scatter(df['temperatura'], df['humedad'])
+axes[1, 0].set_title('Temperatura vs Humedad')
+axes[1, 0].set_xlabel('Temperatura')
+axes[1, 0].set_ylabel('Humedad')
 
-# Gráfica 4: Sensación Térmica vs Temperatura
-ax4 = axes[1, 1]
-x = np.arange(len(df))
-width = 0.35
-ax4.bar(x - width/2, df['temperatura'], width, label='Temperatura', color='#ff6b6b')
-ax4.bar(x + width/2, df['sensacion_termica'], width, label='Sensación Térmica', color='#ffa07a')
-ax4.set_title('Temperatura vs Sensación Térmica')
-ax4.set_ylabel('Temperatura (°C)')
-ax4.set_xticks(x)
-ax4.set_xticklabels(df['ciudad'], rotation=45)
-ax4.legend()
-ax4.grid(axis='y', alpha=0.3)
+# 4. Línea de viento por ciudad
+axes[1, 1].plot(df['ciudad'], df['velocidad_viento'], marker='o')
+axes[1, 1].set_title('Velocidad del Viento por Ciudad')
+axes[1, 1].tick_params(axis='x', rotation=45)
 
 plt.tight_layout()
-plt.savefig('data/clima_analysis.png', dpi=300, bbox_inches='tight')
-logger.info("✅ Gráficas guardadas en data/clima_analysis.png")
+plt.savefig('data/analisis_1.png', dpi=300)
+logger.info("✅ Imagen 1 guardada")
+plt.show()
+
+fig, axes = plt.subplots(2, 2, figsize=(15, 10))
+fig.suptitle('Análisis Comparativo del Clima', fontsize=16)
+
+# 1. Temperatura vs Sensación térmica (líneas)
+axes[0, 0].plot(df['ciudad'], df['temperatura'], marker='o', label='Temperatura')
+axes[0, 0].plot(df['ciudad'], df['sensacion_termica'], marker='x', label='Sensación')
+axes[0, 0].set_title('Comparación Temperatura vs Sensación')
+axes[0, 0].legend()
+axes[0, 0].tick_params(axis='x', rotation=45)
+
+# 2. Gráfico de dispersión viento vs humedad
+axes[0, 1].scatter(df['velocidad_viento'], df['humedad'])
+axes[0, 1].set_title('Viento vs Humedad')
+axes[0, 1].set_xlabel('Velocidad del viento')
+axes[0, 1].set_ylabel('Humedad')
+
+# 3. Ranking de temperaturas (ordenado)
+df_sorted = df.sort_values(by='temperatura')
+axes[1, 0].barh(df_sorted['ciudad'], df_sorted['temperatura'])
+axes[1, 0].set_title('Ranking de Temperaturas')
+
+# 4. Heatmap manual (correlación)
+corr = df[['temperatura','humedad','velocidad_viento','sensacion_termica']].corr()
+im = axes[1, 1].imshow(corr)
+
+axes[1, 1].set_xticks(range(len(corr.columns)))
+axes[1, 1].set_yticks(range(len(corr.columns)))
+axes[1, 1].set_xticklabels(corr.columns, rotation=45)
+axes[1, 1].set_yticklabels(corr.columns)
+axes[1, 1].set_title('Matriz de Correlación')
+
+plt.tight_layout()
+plt.savefig('data/analisis_2.png', dpi=300)
+logger.info("✅ Imagen 2 guardada")
 plt.show()
