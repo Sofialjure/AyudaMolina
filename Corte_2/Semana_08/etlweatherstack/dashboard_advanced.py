@@ -68,15 +68,24 @@ with tab1:
         fig = px.bar(df_actual, x='Ciudad', y='Temperatura',
                     title='Temperatura Actual', color='Temperatura',
                     color_continuous_scale='RdYlBu_r')
-        st.plotly_chart(fig, use_container_width=True)
+        try:
+            st.plotly_chart(fig, width="stretch")
+        except TypeError:
+            st.plotly_chart(fig, use_container_width=True)
     
     with col2:
         fig = px.pie(df_actual, values='Humedad', names='Ciudad',
                     title='Distribución de Humedad')
-        st.plotly_chart(fig, use_container_width=True)
+        try:
+            st.plotly_chart(fig, width="stretch")
+        except TypeError:
+            st.plotly_chart(fig, use_container_width=True)
     
     st.markdown("---")
-    st.dataframe(df_actual, use_container_width=True)
+    try:
+        st.dataframe(df_actual, width="stretch")
+    except TypeError:
+        st.dataframe(df_actual, use_container_width=True)
 
 with tab2:
     st.subheader("Análisis Histórico")
@@ -116,10 +125,16 @@ with tab2:
         fig = px.line(df_historico, x='Fecha', y='Temperatura',
                      color='Ciudad', title='Temperatura en el Tiempo',
                      markers=True)
-        st.plotly_chart(fig, use_container_width=True)
+        try:
+            st.plotly_chart(fig, width="stretch")
+        except TypeError:
+            st.plotly_chart(fig, use_container_width=True)
         
         st.markdown("---")
-        st.dataframe(df_historico, use_container_width=True)
+        try:
+            st.dataframe(df_historico, width="stretch")
+        except TypeError:
+            st.dataframe(df_historico, use_container_width=True)
     else:
         st.warning("No hay datos en ese rango de fechas")
 
@@ -169,7 +184,10 @@ with tab4:
             })
         
         df_metricas = pd.DataFrame(data)
-        st.dataframe(df_metricas, use_container_width=True)
+        try:
+            st.dataframe(df_metricas, width="stretch")
+        except TypeError:
+            st.dataframe(df_metricas, use_container_width=True)
         
         # Gráficas de métricas
         col1, col2 = st.columns(2)
@@ -178,13 +196,19 @@ with tab4:
             fig = px.bar(df_metricas, x='Fecha', y='Guardados',
                         title='Registros Guardados por Ejecución',
                         color='Estado')
-            st.plotly_chart(fig, use_container_width=True)
+            try:
+                st.plotly_chart(fig, width="stretch")
+            except TypeError:
+                st.plotly_chart(fig, use_container_width=True)
         
         with col2:
             fig = px.scatter(df_metricas, x='Fecha', y='Tiempo (s)',
                            size='Guardados', title='Duración de Ejecuciones',
                            color='Estado')
-            st.plotly_chart(fig, use_container_width=True)
+            try:
+                st.plotly_chart(fig, width="stretch")
+            except TypeError:
+                st.plotly_chart(fig, use_container_width=True)
     else:
         st.info("No hay métricas registradas aún")
 

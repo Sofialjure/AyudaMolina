@@ -110,7 +110,10 @@ try:
             color='Temperatura',
             color_continuous_scale='RdYlBu_r'
         )
-        st.plotly_chart(fig_temp, use_container_width=True)
+        try:
+            st.plotly_chart(fig_temp, width="stretch")
+        except TypeError:
+            st.plotly_chart(fig_temp, use_container_width=True)
 
     # Gráfica 2: Humedad por Ciudad
     with col2:
@@ -122,7 +125,10 @@ try:
             color='Humedad',
             color_continuous_scale='Blues'
         )
-        st.plotly_chart(fig_humid, use_container_width=True)
+        try:
+            st.plotly_chart(fig_humid, width="stretch")
+        except TypeError:
+            st.plotly_chart(fig_humid, use_container_width=True)
 
     # Gráfica 3: Scatter Temperatura vs Humedad
     col1, col2 = st.columns(2)
@@ -137,7 +143,10 @@ try:
             title="Temperatura vs Humedad",
             hover_data=['Descripción']
         )
-        st.plotly_chart(fig_scatter, use_container_width=True)
+        try:
+            st.plotly_chart(fig_scatter, width="stretch")
+        except TypeError:
+            st.plotly_chart(fig_scatter, use_container_width=True)
 
     # Gráfica 4: Velocidad del Viento
     with col2:
@@ -149,17 +158,19 @@ try:
             color='Viento',
             color_continuous_scale='Viridis'
         )
-        st.plotly_chart(fig_wind, use_container_width=True)
+        try:
+            st.plotly_chart(fig_wind, width="stretch")
+        except TypeError:
+            st.plotly_chart(fig_wind, use_container_width=True)
 
     st.markdown("---")
 
     # Tabla de datos detallada
     st.subheader("📋 Datos Detallados")
-    st.dataframe(
-        df_filtrado.sort_values('Fecha', ascending=False),
-        use_container_width=True,
-        height=400
-    )
+    try:
+        st.dataframe(df_filtrado.sort_values('Fecha', ascending=False), width="stretch", height=400)
+    except TypeError:
+        st.dataframe(df_filtrado.sort_values('Fecha', ascending=False), use_container_width=True, height=400)
 
 finally:
     db.close()

@@ -148,7 +148,10 @@ if not df.empty:
             color='Ciudad',
             title='Distribución de Temperaturas por Ciudad'
         )
-        st.plotly_chart(fig, use_container_width=True)
+        try:
+            st.plotly_chart(fig, width="stretch")
+        except TypeError:
+            st.plotly_chart(fig, use_container_width=True)
     
     with col2:
         st.markdown("#### Promedio de Humedad")
@@ -160,7 +163,10 @@ if not df.empty:
             color='Humedad',
             color_continuous_scale='Blues'
         )
-        st.plotly_chart(fig, use_container_width=True)
+        try:
+            st.plotly_chart(fig, width="stretch")
+        except TypeError:
+            st.plotly_chart(fig, use_container_width=True)
     
     st.markdown("---")
     
@@ -178,7 +184,10 @@ if not df.empty:
         title='Temperatura en el Tiempo',
         markers=True
     )
-    st.plotly_chart(fig, use_container_width=True)
+    try:
+        st.plotly_chart(fig, width="stretch")
+    except TypeError:
+        st.plotly_chart(fig, use_container_width=True)
     
     st.markdown("---")
     
@@ -199,13 +208,19 @@ if not df.empty:
         )
     
     if mostrar_todos:
-        st.dataframe(df[columnas_mostrar], use_container_width=True, height=600)
+        try:
+            st.dataframe(df[columnas_mostrar], width="stretch", height=600)
+        except TypeError:
+            st.dataframe(df[columnas_mostrar], use_container_width=True, height=600)
     else:
-        st.dataframe(df[columnas_mostrar].head(20), use_container_width=True)
+        try:
+            st.dataframe(df[columnas_mostrar].head(20), width="stretch")
+        except TypeError:
+            st.dataframe(df[columnas_mostrar].head(20), use_container_width=True)
     
     # Descargar datos
     st.markdown("---")
-    csv = df.to_csv(index=False)
+    csv = df.to_csv(index=False).encode("utf-8")
     st.download_button(
         label="⬇️ Descargar datos como CSV",
         data=csv,
