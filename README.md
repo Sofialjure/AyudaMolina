@@ -3,8 +3,6 @@
 
 ## ☁️ Proyectos Desplegados
 
-Durante la semana se trabajó con dos proyectos:
-
 ### 🔹 Proyecto de práctica
 - **etlweatherstack**
 - URL:  
