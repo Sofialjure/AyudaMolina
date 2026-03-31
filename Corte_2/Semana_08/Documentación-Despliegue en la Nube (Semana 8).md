@@ -1,4 +1,4 @@
-# 📊 Proyecto ETL – Despliegue en la Nube (Semana 8)
+# 📊 Proyecto ETL – Despliegue en la Nube (Semana 8).
 
 **Universidad:** CORHUILA  
 **Programa:** Ingeniería de Sistemas – Minería de Datos  
