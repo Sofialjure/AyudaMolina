@@ -1,0 +1,27 @@
+# Entorno virtual
+venv/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Variables de entorno
+.env
+.env.local
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Datos locales
+data/
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Streamlit
+.streamlit/secrets.toml
