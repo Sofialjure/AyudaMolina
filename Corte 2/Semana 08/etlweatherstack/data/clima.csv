@@ -1,0 +1,3 @@
+ciudad,pais,latitud,longitud,temperatura,sensacion_termica,humedad,velocidad_viento,descripcion,fecha_extraccion,codigo_tiempo
+Bogota,Colombia,4.600,-74.083,18,18,68,4,Partly cloudy,2026-02-12T11:15:58.684341,116
+Barranquilla,Colombia,10.964,-74.796,30,33,70,13,Sunny,2026-02-12T11:16:00.009906,113

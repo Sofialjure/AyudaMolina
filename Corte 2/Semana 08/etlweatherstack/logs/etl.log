@@ -1,0 +1,16 @@
+2026-02-12 11:15:19,527 - INFO - Iniciando extracción para 5 ciudades...
+2026-02-12 11:15:20,071 - ERROR - ❌ Error en API para Bogota: You have not supplied a valid API Access Key. [Technical Support: support@apilayer.com]
+2026-02-12 11:15:20,418 - ERROR - ❌ Error en API para Medellin: You have not supplied a valid API Access Key. [Technical Support: support@apilayer.com]
+2026-02-12 11:15:20,837 - ERROR - ❌ Error en API para Cali: You have not supplied a valid API Access Key. [Technical Support: support@apilayer.com]
+2026-02-12 11:15:21,244 - ERROR - ❌ Error en API para Barranquilla: You have not supplied a valid API Access Key. [Technical Support: support@apilayer.com]
+2026-02-12 11:15:21,613 - ERROR - ❌ Error en API para Cartagena: You have not supplied a valid API Access Key. [Technical Support: support@apilayer.com]
+2026-02-12 11:15:21,614 - INFO - 📁 Datos guardados en data/clima_raw.json
+2026-02-12 11:15:21,616 - INFO - 📁 Datos guardados en data/clima.csv
+2026-02-12 11:15:58,163 - INFO - Iniciando extracción para 5 ciudades...
+2026-02-12 11:15:58,683 - INFO - ✅ Datos extraídos para Bogota
+2026-02-12 11:15:59,006 - ERROR - ❌ Error extrayendo datos para Medellin: 429 Client Error: Too Many Requests for url: https://api.weatherstack.com/current?access_key=9c9b0a11fa7f94c4325cb893f9280c0a&query=Medellin
+2026-02-12 11:15:59,351 - ERROR - ❌ Error extrayendo datos para Cali: 429 Client Error: Too Many Requests for url: https://api.weatherstack.com/current?access_key=9c9b0a11fa7f94c4325cb893f9280c0a&query=Cali
+2026-02-12 11:16:00,005 - INFO - ✅ Datos extraídos para Barranquilla
+2026-02-12 11:16:00,375 - ERROR - ❌ Error extrayendo datos para Cartagena: 429 Client Error: Too Many Requests for url: https://api.weatherstack.com/current?access_key=9c9b0a11fa7f94c4325cb893f9280c0a&query=Cartagena
+2026-02-12 11:16:00,380 - INFO - 📁 Datos guardados en data/clima_raw.json
+2026-02-12 11:16:00,392 - INFO - 📁 Datos guardados en data/clima.csv
