@@ -1,9 +1,7 @@
 # Entorno virtual
 venv/
-
-# Python
-__pycache__/
 *.pyc
+__pycache__/
 *.egg-info/
 
 # Variables de entorno
@@ -23,5 +21,8 @@ logs/
 .idea/
 *.swp
 
-# Streamlit
+# Archivos de configuración de Streamlit
 .streamlit/secrets.toml
+.env
+venv/
+__pycache__/
